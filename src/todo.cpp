@@ -1,11 +1,6 @@
 #include <iostream>
 #include <string>
-struct Node{
-    int id;
-    bool finish;
-    std::string name; 
-    Node* next;
-};
+#include "todo.h"
 
 void newTask(Node*& head, std::string& name, int id){
  Node* newNode = new Node;
@@ -31,8 +26,8 @@ void removeTask(Node*& head,int position){
         /* percorre a lista com os dois ponteiros em busca da posição, a cada node passado pelos 2 uma unidade é acescentada ao index
         ,se current = nullptr a posição não existe*/
         while (current !=nullptr && currentIndex < position){
-            current = current->next;
-            previous = current;   
+            previous = current;
+            current = current ->next;   
             currentIndex++;
             if (currentIndex == position){
                 /*com a posição encontrada, mudamos o ponteiro do nó anterior 
@@ -46,14 +41,27 @@ void removeTask(Node*& head,int position){
     }
 };
 
-int listTask(Node* head){
+int listTask(Node* head) {
     int count = 0;
-    Node* current = head;
-    while (current != nullptr){
-        current = current->next;
-        count ++;
+    Node* current = head;  
+    if (current == nullptr) {
+        std::cout << "A lista esta vazia!" << std::endl;
+        return 0;
     }
+    while (current != nullptr) {
+        std::cout << "[" << current->id << "] " << current->name;
+        if (current->finish) {
+            std::cout << " (CONCLUIDA)";
+        } else {
+            std::cout << " (Pendente)";
+        }
+        std::cout << std::endl;
+        current = current->next;
+        count++;
+    }
+    std::cout << "Total de tarefas: " << count << std::endl;
     return count;
+}
 };
 
 bool fetchTask(Node* head, int id){
@@ -64,7 +72,8 @@ bool fetchTask(Node* head, int id){
             return true;
         }
         current = current -> next;
-    } 
+    }
+    return false;
 };
 
 void finishedTask(Node* head, int id){
