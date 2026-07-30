@@ -1,28 +1,22 @@
 #include <iostream>
 #include <string>
-
 struct Node{
+    int id;
+    bool finish;
     std::string name; 
     Node* next;
 };
 
-void newJob(Node*& head, std::string name){
-    std::string job1,job2,job3,job4;
-
-    Node* newnode = new Node();
-    newnode->name = job1;
-
-    Node* newnode = new Node();
-    newnode->name = job2;
-
-    Node* newnode = new Node();
-    newnode->name = job3;
-
-    Node* newnode = new Node();
-    newnode->name = job4;
+void newTask(Node*& head, std::string& name, int id){
+ Node* newNode = new Node;
+ newNode-> id = id;
+ newNode->name = name;
+ newNode->finish = false;
+ newNode->next = head;
+ head = newNode;
 };
 
-void removeJob(Node*& head,int position){
+void removeTask(Node*& head,int position){
     if(head == nullptr){
         std::cout << "Lista de tarefas vazia"<< std::endl;
     }
@@ -52,7 +46,7 @@ void removeJob(Node*& head,int position){
     }
 };
 
-int listJob(Node* head){
+int listTask(Node* head){
     int count = 0;
     Node* current = head;
     while (current != nullptr){
@@ -60,5 +54,27 @@ int listJob(Node* head){
         count ++;
     }
     return count;
-
 };
+
+bool fetchTask(Node* head, int id){
+    Node* current = head;
+    // percorre a lista em busca do id da tarefa (Nó) requisitado
+    while (current != nullptr){
+        if(current->id == id){
+            return true;
+        }
+        current = current -> next;
+    } 
+};
+
+void finishedTask(Node* head, int id){
+    Node* temp = head;
+    // percorre a lista até achar o id da tarefa desejada
+    while(temp !=nullptr){
+        if(temp->id == id){
+            temp->finish = true; // marca como concluída
+        }
+        temp = temp->next;
+    }
+}
+
