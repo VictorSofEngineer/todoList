@@ -61,7 +61,6 @@ int listTask(Node* head) {
     }
     std::cout << "Total de tarefas: " << count << std::endl;
     return count;
-}
 };
 
 bool fetchTask(Node* head, int id){
