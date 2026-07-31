@@ -1,0 +1,9 @@
+//.vscode 
+.vscode/
+
+//output
+src/output/
+
+//executable
+
+src/meu_programa
